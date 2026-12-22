@@ -1,0 +1,71 @@
+:root {
+  --cream: #F8F4EF;
+  --apricot: #F9DFD1;
+  --mint: #D7EFE3;
+  --surface: #FFFDFA;
+  --hairline: #ECE5DE;
+  --charcoal: #2D2A26;
+  --soft: #6A615B;
+  --primary: #3F6B4E;
+  --dot: #E8A585;
+  --danger: #A5583F;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--cream); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--charcoal);
+  font: 17px/1.6 ui-rounded, -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+  overflow-x: clip;
+  position: relative;
+}
+/* Die zwei großen Kreise im Hintergrund, wie in der App */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  width: 70vmax;
+  height: 70vmax;
+}
+body::before { background: var(--apricot); top: -38vmax; right: -30vmax; }
+body::after { background: var(--mint); bottom: -42vmax; left: -34vmax; }
+main { max-width: 720px; margin: 0 auto; padding: 24px max(20px, env(safe-area-inset-left)) 64px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+.logo { font-size: 28px; font-weight: 700; color: var(--charcoal); text-decoration: none; letter-spacing: -0.5px; }
+.logo span { color: var(--dot); }
+.lang { color: var(--primary); font-weight: 600; text-decoration: none; padding: 10px 4px; }
+h1 { font-size: clamp(32px, 7vw, 44px); line-height: 1.05; margin: 0 0 12px; }
+h1 span { color: var(--dot); }
+h2 { font-size: 19px; line-height: 1.3; margin: 0 0 8px; }
+p { margin: 0 0 10px; color: var(--soft); }
+p:last-child { margin-bottom: 0; }
+.intro { font-size: 18px; margin-bottom: 28px; }
+ul, ol { margin: 0 0 10px; padding-left: 22px; color: var(--soft); }
+li { margin-bottom: 6px; }
+a { color: var(--primary); }
+section {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 26px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+.links { display: grid; gap: 14px; }
+.card {
+  display: block;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 26px;
+  padding: 22px;
+}
+.card strong { display: block; font-size: 20px; color: var(--charcoal); }
+.card span { color: var(--soft); }
+.card:hover, .card:focus-visible { border-color: var(--primary); }
+.warn { color: var(--danger); font-weight: 600; }
+footer { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+footer a { font-weight: 600; text-decoration: none; padding: 6px 0; }
+a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
